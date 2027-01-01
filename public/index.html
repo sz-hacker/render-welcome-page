@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="你好，世界！一个由 Node.js 服务实时生成的欢迎页。">
+    <title>欢迎来访 · Hello, world</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        /* 页面、正文和高亮色；装饰不承载信息。 */
+        --background: #091513;
+        --surface: #102521;
+        --text: #f5faf2;
+        --muted: #b7cfc3;
+        --accent: #c7f080;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: clamp(1rem, 4vw, 3rem);
+        display: grid;
+        place-items: center;
+        color: var(--text);
+        background: radial-gradient(ellipse at 75% 15%, #1a332b, var(--background) 65%);
+        font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+      }
+
+      .welcome {
+        width: min(100%, 58rem);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr);
+        align-items: center;
+        gap: clamp(2rem, 6vw, 5rem);
+        padding: clamp(1.5rem, 7vw, 5rem);
+        border: 1px solid #37544a;
+        border-radius: 2rem;
+        background: linear-gradient(145deg, #19382e, var(--surface) 52%);
+        box-shadow: 0 1.5rem 5rem #0005;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--accent);
+        font: 700 0.8rem / 1.5 monospace;
+        letter-spacing: 0.22em;
+      }
+
+      h1 {
+        margin: 0.3em 0;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        line-height: 1.08;
+      }
+
+      .intro {
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        line-height: 1.7;
+      }
+
+      .server-time {
+        margin: 0.75rem 0 0;
+        color: var(--muted);
+        font-size: 0.875rem;
+        overflow-wrap: anywhere;
+      }
+
+      .docs-link {
+        display: inline-block;
+        margin-top: 1.75rem;
+        padding: 0.65rem 1rem;
+        border-radius: 0.75rem;
+        color: #142016;
+        background: var(--accent);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .docs-link:hover { text-decoration: underline; }
+      .docs-link:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+      /* 用 CSS 绘制装饰图形，页面无需加载图片或外部字体。 */
+      .orbit {
+        position: relative;
+        width: min(100%, 16rem);
+        aspect-ratio: 1;
+        justify-self: center;
+        border: 1px solid #78987d;
+        border-radius: 50%;
+      }
+
+      .orbit::before,
+      .orbit::after {
+        position: absolute;
+        display: block;
+        border-radius: 50%;
+        content: "";
+      }
+
+      .orbit::before {
+        inset: 14%;
+        background: radial-gradient(circle at 30% 25%, #f5ffc2, #a4d76e 45%, #335e47 82%);
+        box-shadow: 0 0 3rem #a4d76e55;
+      }
+
+      .orbit::after {
+        top: 9%;
+        right: 12%;
+        width: 0.75rem;
+        aspect-ratio: 1;
+        background: var(--accent);
+      }
+
+      @media (max-width: 42rem) {
+        .welcome { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+        .orbit { width: min(55%, 9rem); }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="welcome" aria-labelledby="welcome-title">
+      <div>
+        <p class="eyebrow" lang="en">HELLO, WORLD</p>
+        <h1 id="welcome-title">欢迎来访。</h1>
+        <p class="intro">这是一个由 Node.js 实时渲染的欢迎页。很高兴见到你！</p>
+        <!-- 服务端在每次请求时写入当前 UTC 时间。 -->
+        <p class="server-time">服务器时间（UTC）：<time datetime="{{SERVER_TIME}}">{{SERVER_TIME}}</time></p>
+        <a class="docs-link" href="https://render.com/docs/web-services">了解 Render</a>
+      </div>
+      <div class="orbit" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>

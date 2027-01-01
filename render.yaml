@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: render-welcome-page
+    runtime: node
+    plan: free
+    # 按锁文件构建并运行 HTTP 测试，通过后才启动服务。
+    buildCommand: npm ci && npm test
+    startCommand: npm start
+    healthCheckPath: /healthz
